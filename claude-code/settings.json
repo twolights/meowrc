@@ -53,7 +53,8 @@
     "typescript-lsp@claude-plugins-official": true,
     "github@claude-plugins-official": false,
     "playwright@claude-plugins-official": false,
-    "reminders@cardmagic": true
+    "reminders@cardmagic": true,
+    "clangd-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "cardmagic": {
@@ -64,11 +65,54 @@
     }
   },
   "alwaysThinkingEnabled": true,
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5": {
+      "effortLevel": "high"
+    }
+  },
+  "skipWorkflowUsageWarning": true,
+  "editorMode": "vim",
   "teammateMode": "in-process",
+  "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(kubectl delete:*) — this repo's clusters (internal-tools, intelli-kompass, nchc-uav namespaces)",
+      "Bash(terraform destroy:*) — scoped to this repo's cloud/ directory"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: GCP (via Terraform, this repo's cloud/ directory)",
+      "**Repository visibility**: Private — LabMIRC104/infra (confirmed via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: Default branch main; no protected branches listed (rulesets not queryable here — do not assume unprotected)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Source control**: The trusted repo (LabMIRC104/infra) and its origin remote only",
+      "**Trusted internal domains**: registry.transcentia.cc (Docker Registry, per this repo's README architecture diagram)",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: InfluxDB, Kafka, Redis Cluster, Assets Server, Static Files (internal-tools namespace); Intelli-Kompass App, Intelli Chat, Central Station (intelli-kompass namespace); NCHC-UAV API (nchc-uav namespace) — per this repo's README architecture diagram",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: cloud/terraform.tfstate, cloud/terraform.tfvars, cloud/.terraform.lock.hcl, local/timeseries-local/.env.example — Terraform state/vars and local env files may hold credentials or infra secrets; share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or name segment; also treat the intelli-kompass and nchc-uav application namespaces (this repo's production services per README) as sensitive remote targets",
+      "**Protected deployment namespaces / environments**: intelli-kompass, nchc-uav, internal-tools (Kubernetes namespaces hosting this repo's production services, per README) — plus any namespace/environment carrying prod or production as a whole word or segment",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment; also this repo's cloud/ Terraform scope (compute.tf, network.tf, main.tf, variables.tf) given it provisions the GCP cluster described in README",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (infrastructure-as-code / Kubernetes / Terraform work on this repo)",
+      "**Trusted repo**: /Users/ykchen/Projects/mirc014/infra (LabMIRC104/infra, private) and its origin remote",
+      "**Org-specific CLIs**: kubectl (used routinely in this project's transcripts and shell history)",
+      "routine under nycu-gpt namespace/ prefix qualifier: kubectl -n nycu-gpt operations seen repeatedly in this project's transcripts"
+    ]
+  },
   "feedbackSurveyState": {
     "lastShownTime": 1754019442711
-  },
-  "editorMode": "vim",
-  "agentPushNotifEnabled": true
+  }
 }
