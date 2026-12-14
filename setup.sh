@@ -19,6 +19,8 @@ CLAUDE_CONFIG_DIR=~/.claude/
 CLAUDE_COMMANDS_DIR=$CLAUDE_CONFIG_DIR/commands/
 CLAUDE_SKILLS_DIR=$CLAUDE_CONFIG_DIR/skills/
 SUMMONER_CONFIG_DIR=$HOME_CONFIG/summoner
+HERDR_CONFIG_DIR=$HOME_CONFIG/herdr
+MEOWRC_HERDR=$MEOWRC_HOME/herdr
 
 SECRETS_HOME=~/.secrets
 
@@ -106,6 +108,13 @@ if [ "$OS" = "Darwin" ]; then
     ln -sf $MEOWRC_HOME/summoner $HOME_CONFIG
     echo 'done!'
 fi
+
+echo -n "Linking herdr configs... "
+mkdir -p $HERDR_CONFIG_DIR
+for f in $MEOWRC_HERDR/*; do
+    ln -sf $f $HERDR_CONFIG_DIR/
+done
+echo 'done!'
 
 echo -n "Importing Claude Code settings... "
 mkdir -p $CLAUDE_CONFIG_DIR
