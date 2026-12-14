@@ -92,6 +92,7 @@ echo "Profile directory: $PROFILE_DIR"
 
 CHROME_ARGS=(
     --remote-debugging-port="$PORT"
+    '--remote-allow-origins=*'
     --user-data-dir="$PROFILE_DIR"
 )
 
